@@ -20,15 +20,18 @@ jobs:
         include:
           - os: ubuntu-22.04
             host: linux
-            arch: gcc_64
+            arch: linux_gcc_64
+            archives: qtbase icu
             label: linux-x64
           - os: windows-2022
             host: windows
             arch: win64_msvc2022_64
+            archives: qtbase
             label: windows-x64
-          - os: macos-14
+          - os: macos-15
             host: mac
             arch: clang_64
+            archives: qtbase
             label: macos-universal
     steps:
       - name: Check out source
@@ -40,7 +43,7 @@ jobs:
           version: '6.10.3'
           host: ${{ matrix.host }}
           arch: ${{ matrix.arch }}
-          archives: qtbase
+          archives: ${{ matrix.archives }}
           cache: true
 
       - name: Configure Windows or Linux
@@ -58,7 +61,7 @@ jobs:
         run: ctest --test-dir build -C Release --output-on-failure
 
       - name: Bundle app and Qt runtime
-        run: cmake --install build --config Release --prefix dist
+        run: cmake --install build --config Release --prefix "${{ github.workspace }}/dist"
 
       - name: Archive Windows package
         if: runner.os == 'Windows'

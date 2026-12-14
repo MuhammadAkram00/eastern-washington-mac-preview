@@ -8,4 +8,7 @@ if ($QtPath) { $configureArgs += "-DCMAKE_PREFIX_PATH=$QtPath" }
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & cmake --build $buildDir --config Release --parallel
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-Write-Host "Build complete. Run build\Release\eastern-washington.exe (Visual Studio) or build\eastern-washington.exe (Ninja/MinGW)."
+$distDir = Join-Path $projectDir "dist"
+& cmake --install $buildDir --config Release --prefix $distDir
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Write-Host "Build complete. Run dist\bin\eastern-washington.exe and keep the package together."

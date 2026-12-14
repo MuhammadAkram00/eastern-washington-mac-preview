@@ -48,12 +48,12 @@ PowerShell for Visual Studio:
 cmake -S . -B build -DCMAKE_PREFIX_PATH="C:/Qt/6.10.3/msvc2022_64"
 cmake --build build --config Release --parallel
 ctest --test-dir build -C Release --output-on-failure
-cmake --install build --config Release --prefix dist
+cmake --install build --config Release --prefix "$PWD/dist"
 .\dist\bin\eastern-washington.exe
 ```
 
 Adjust the Qt path for your installation. `build.ps1 -QtPath C:/Qt/6.10.3/msvc2022_64`
-is also available for configuring and building. A MinGW Qt kit requires the
+is also available for building and packaging. A MinGW Qt kit requires the
 matching MinGW compiler, rather than the Visual Studio generator.
 
 ### Linux (Ubuntu/Debian)
@@ -117,7 +117,7 @@ and uploads a package on Windows, Linux, and macOS. A failed run does not produc
 an app artifact. To package locally:
 
 ```sh
-cmake --install build --config Release --prefix dist
+cmake --install build --config Release --prefix "$PWD/dist"
 ```
 
 Keep the entire `dist` directory together. Runtime packaging uses Qt's CMake
