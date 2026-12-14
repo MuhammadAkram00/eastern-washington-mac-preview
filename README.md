@@ -61,7 +61,7 @@ This repository does not claim exclusive authorship or grant a new license for
 the group code.
 
 `src/mac_ui.mm` is the separate native AppKit interface, adapted from the local
-travel preview with Codex assistance. `Info.plist` and `build.sh` create the Mac
+travel preview. `Info.plist` and `build.sh` create the Mac
 app bundle. The map's drawing tables list 13 town positions and 15 roads; update
 them if the original graph changes. Movement and routing use the C++ model.
 
